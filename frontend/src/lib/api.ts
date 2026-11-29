@@ -1,4 +1,13 @@
-const API_URL = import.meta.env.VITE_API_URL as string;
+function resolveApiUrl(): string {
+  const raw = (import.meta.env.VITE_API_URL as string | undefined)?.trim() || '';
+  if (!raw) return '';
+  if (raw.startsWith('http://') || raw.startsWith('https://')) {
+    return raw.replace(/\/+$/, '');
+  }
+  return `https://${raw.replace(/\/+$/, '')}`;
+}
+
+export const API_URL = resolveApiUrl();
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   // 1) Read token from the same place as loadAuth()
@@ -29,7 +38,15 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   });
 
   if (!res.ok) {
-    throw new Error(`API error: ${res.status}`);
+    let message = `API error: ${res.status}`;
+    try {
+      const data = await res.json();
+      if (data?.message) message = data.message;
+      else if (data?.error) message = data.error;
+    } catch {
+      // ignore non-JSON error responses
+    }
+    throw new Error(message);
   }
 
   return res.json() as Promise<T>;

@@ -1,5 +1,5 @@
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 generator client {
@@ -22,26 +22,12 @@ model Task {
   title       String
   description String?
   dueDate     DateTime?
-  priority    Priority @default(LOW)
-  status      Status   @default(ToDo)
+  priority    String   @default("LOW")
+  status      String   @default("ToDo")
   creatorId   String
   assignedToId String?
   creator     User     @relation("CreatedTasks", fields: [creatorId], references: [id])
   assignedTo  User?    @relation("AssignedTasks", fields: [assignedToId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-}
-
-enum Priority {
-  LOW
-  MEDIUM
-  HIGH
-  URGENT
-}
-
-enum Status {
-  ToDo
-  InProgress
-  Review
-  Completed
 }

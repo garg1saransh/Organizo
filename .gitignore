@@ -27,6 +27,9 @@ coverage/
 # Prisma local artifacts
 **/prisma/dev.db
 **/prisma/dev.db-journal
+*.db
+*.db-journal
+dev.db
 
 # OS
 .DS_Store

@@ -7,6 +7,6 @@ export default defineConfig({
     path: 'prisma/migrations',
   },
   datasource: {
-    url: process.env.DATABASE_URL || 'postgresql://user:password@localhost:5432/organizo',
+    url: process.env.DATABASE_URL || 'file:./dev.db',
   },
 });

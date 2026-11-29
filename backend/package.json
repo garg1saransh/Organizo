@@ -6,6 +6,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
     "postinstall": "prisma generate",
+    "seed": "node prisma/seed.js",
     "dev": "nodemon src/index.ts",
     "test": "jest",
     "prisma:generate": "prisma generate",
@@ -16,6 +17,9 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@electric-sql/pglite": "^0.3.2",
+    "@libsql/client": "^0.18.0",
+    "@prisma/adapter-libsql": "^7.10.1",
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "bcrypt": "^6.0.0",
@@ -25,6 +29,7 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.16.3",
+    "pg-gateway": "^0.3.0-beta.4",
     "prisma": "^7.1.0",
     "socket.io": "^4.8.1",
     "zod": "^4.1.13"
@@ -45,12 +50,22 @@
     "typescript": "^5.9.3"
   },
   "jest": {
-    "roots": ["<rootDir>/src"],
-    "testMatch": ["**/*.test.ts"],
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "testMatch": [
+      "**/*.test.ts"
+    ],
     "transform": {
       "^.+\\.tsx?$": "ts-jest"
     },
-    "moduleFileExtensions": ["ts", "tsx", "js"],
-    "testPathIgnorePatterns": ["<rootDir>/dist/"]
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js"
+    ],
+    "testPathIgnorePatterns": [
+      "<rootDir>/dist/"
+    ]
   }
 }
